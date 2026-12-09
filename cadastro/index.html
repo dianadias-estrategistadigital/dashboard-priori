@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#71702F">
+<title>Priori · Cadastro da equipe</title>
+<meta property="og:title" content="Priori · Cadastro da equipe">
+<meta property="og:description" content="Atualização de cadastro e novas assinaturas de e-mail. Leva menos de 1 minuto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--oliva:#71702F;--oliva-esc:#5c5b25;--oliva-cl:#A8A870;--creme:#F7F5F1;--creme2:#ECE9DF;--txt:#2E2D14}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Montserrat,system-ui,sans-serif;background:var(--creme);color:var(--txt);overflow:hidden;-webkit-font-smoothing:antialiased}
+.fundo{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.fundo img{position:absolute;width:min(70vw,560px);right:-14vw;bottom:-12vh;opacity:.13}
+.barra{position:fixed;top:0;left:0;right:0;height:4px;background:var(--creme2);z-index:5}
+.barra i{display:block;height:100%;width:0;background:var(--oliva);transition:width .5s ease}
+header{position:fixed;top:22px;left:28px;display:flex;align-items:center;gap:10px;z-index:4;font-weight:600;letter-spacing:.32em;font-size:12px;color:var(--oliva)}
+header img{width:30px;height:30px}
+.tela{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:90px 28px 110px;opacity:0;pointer-events:none;transform:translateY(40px);transition:opacity .45s ease,transform .45s ease}
+.tela.ativa{opacity:1;pointer-events:auto;transform:none}
+.tela.sai{opacity:0;transform:translateY(-40px)}
+.caixa{width:100%;max-width:640px;max-height:100%;overflow-y:auto;padding:4px}
+.num{display:inline-flex;align-items:center;gap:8px;color:var(--oliva);font-weight:600;font-size:14px;margin-bottom:12px}
+.num svg{width:14px;height:14px}
+h1{font-size:clamp(30px,6vw,46px);font-weight:300;line-height:1.12;color:var(--oliva-esc);margin-bottom:18px}
+h1 b{font-weight:700}
+h2{font-size:clamp(22px,4.4vw,30px);font-weight:500;line-height:1.25;margin-bottom:8px}
+.ajuda{font-size:15px;color:#6d6b4f;line-height:1.55;margin-bottom:26px;font-weight:400}
+p.intro{font-size:17px;line-height:1.65;color:#4a4930;margin-bottom:12px;max-width:540px}
+input[type=text],input[type=email],input[type=tel]{width:100%;border:0;border-bottom:2px solid var(--oliva-cl);background:transparent;font:500 clamp(20px,4vw,26px) Montserrat,sans-serif;color:var(--oliva-esc);padding:8px 0 10px;outline:none;border-radius:0;transition:border-color .2s}
+input::placeholder{color:#b9b79a;font-weight:400}
+input:focus{border-color:var(--oliva)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--oliva);color:#fff;border:0;border-radius:6px;font:600 16px Montserrat,sans-serif;padding:13px 24px;cursor:pointer;margin-top:28px;transition:background .2s,transform .1s;box-shadow:0 4px 14px rgba(113,112,47,.22)}
+.btn:hover{background:var(--oliva-esc)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.5;cursor:default}
+.dica{font-size:12.5px;color:#8d8b6e;margin-left:12px}
+.dica b{font-weight:600}
+.erro{color:#a2452c;font-size:14px;font-weight:500;margin-top:12px;min-height:18px}
+.nomes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.op{display:flex;align-items:center;gap:10px;background:rgba(113,112,47,.07);border:1.5px solid rgba(113,112,47,.35);color:var(--oliva-esc);border-radius:6px;padding:10px 12px;font:500 15px Montserrat,sans-serif;cursor:pointer;text-align:left;transition:background .15s,border-color .15s}
+.op:hover{background:rgba(113,112,47,.14)}
+.op.sel{background:var(--oliva);border-color:var(--oliva);color:#fff}
+.op .k{flex:none;width:24px;height:24px;border:1.5px solid currentColor;border-radius:4px;display:grid;place-items:center;font-size:11px;font-weight:700;opacity:.75}
+.op.outro{grid-column:1/-1}
+#outroNome{margin-top:14px;display:none}
+.data{display:flex;gap:14px;flex-wrap:wrap}
+select{appearance:none;-webkit-appearance:none;border:0;border-bottom:2px solid var(--oliva-cl);background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%2371702F' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 4px center;font:500 clamp(20px,4vw,26px) Montserrat,sans-serif;color:var(--oliva-esc);padding:8px 30px 10px 0;outline:none;border-radius:0;cursor:pointer}
+select:focus{border-color:var(--oliva)}
+.resumo{border-top:1px solid rgba(113,112,47,.25);margin:6px 0 4px}
+.resumo div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(113,112,47,.25);font-size:15px}
+.resumo span{color:#7c7a5e}
+.resumo strong{font-weight:600;text-align:right;color:var(--oliva-esc);word-break:break-word}
+.resumo a{color:var(--oliva);font-size:13px;font-weight:600;margin-left:10px;cursor:pointer;text-decoration:underline}
+.nav{position:fixed;right:22px;bottom:22px;display:flex;gap:2px;z-index:4}
+.nav button{width:40px;height:36px;border:0;background:var(--oliva);color:#fff;cursor:pointer;display:grid;place-items:center}
+.nav button:first-child{border-radius:6px 0 0 6px}.nav button:last-child{border-radius:0 6px 6px 0}
+.nav button[disabled]{opacity:.35;cursor:default}
+.selo{width:84px;height:84px;margin-bottom:22px}
+.priv{font-size:12.5px;color:#8d8b6e;margin-top:22px;line-height:1.5;max-width:520px}
+@media (max-width:600px){header{left:20px;top:18px}.tela{padding:78px 22px 96px;align-items:flex-start}.caixa{margin-top:6vh}.dica{display:none}.nomes{grid-template-columns:1fr 1fr}.nav{right:16px;bottom:16px}}
+</style>
+</head>
+<body>
+<div class="barra"><i id="prog"></i></div>
+<div class="fundo"><img src="mark.svg" alt=""></div>
+<header><img src="mark-oliva.svg" alt="">PRIORI</header>
+
+<section class="tela ativa" data-i="0">
+  <div class="caixa">
+    <h1>Olá, equipe <b>Priori</b>!</h1>
+    <p class="intro">Estamos atualizando o cadastro de todos e criando as <b>novas assinaturas de e-mail</b>, com a foto de uniforme de cada um.</p>
+    <p class="intro">São só 6 perguntas rápidas. Leva menos de 1 minuto. 💚</p>
+    <button class="btn" data-acao="prox">Começar <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="#fff" stroke-width="2" fill="none"/></svg></button><span class="dica">aperte <b>Enter ↵</b></span>
+  </div>
+</section>
+
+<section class="tela" data-i="1">
+  <div class="caixa">
+    <div class="num">1 <svg viewBox="0 0 14 14"><path d="M2 7h9M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></div>
+    <h2>Quem é você?</h2>
+    <p class="ajuda">Escolha o seu nome. Assim sabemos qual foto usar na sua assinatura.</p>
+    <div class="nomes" id="nomes"></div>
+    <input type="text" id="outroNome" placeholder="Digite seu primeiro nome" autocomplete="given-name">
+    <div class="erro" id="e1"></div>
+    <button class="btn" data-acao="prox">OK ✓</button>
+  </div>
+</section>
+
+<section class="tela" data-i="2">
+  <div class="caixa">
+    <div class="num">2 <svg viewBox="0 0 14 14"><path d="M2 7h9M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></div>
+    <h2>Qual é o seu sobrenome?</h2>
+    <p class="ajuda">Do jeito que você quer que apareça na assinatura. Pode ser um só ou dois.</p>
+    <input type="text" id="sobrenome" placeholder="Ex.: Botelho" autocomplete="family-name">
+    <div class="erro" id="e2"></div>
+    <button class="btn" data-acao="prox">OK ✓</button><span class="dica">aperte <b>Enter ↵</b></span>
+  </div>
+</section>
+
+<section class="tela" data-i="3">
+  <div class="caixa">
+    <div class="num">3 <svg viewBox="0 0 14 14"><path d="M2 7h9M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></div>
+    <h2>Qual é o seu setor ou cargo?</h2>
+    <p class="ajuda">É o que vai aparecer embaixo do seu nome na assinatura.</p>
+    <input type="text" id="setor" placeholder="Ex.: Departamento Pessoal">
+    <div class="erro" id="e3"></div>
+    <button class="btn" data-acao="prox">OK ✓</button><span class="dica">aperte <b>Enter ↵</b></span>
+  </div>
+</section>
+
+<section class="tela" data-i="4">
+  <div class="caixa">
+    <div class="num">4 <svg viewBox="0 0 14 14"><path d="M2 7h9M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></div>
+    <h2>Qual e-mail você usa no trabalho?</h2>
+    <p class="ajuda">O e-mail do seu setor, que vai junto com a assinatura.</p>
+    <input type="email" id="email" placeholder="nome@contabilidadepriori.com.br" autocomplete="email" inputmode="email">
+    <div class="erro" id="e4"></div>
+    <button class="btn" data-acao="prox">OK ✓</button><span class="dica">aperte <b>Enter ↵</b></span>
+  </div>
+</section>
+
+<section class="tela" data-i="5">
+  <div class="caixa">
+    <div class="num">5 <svg viewBox="0 0 14 14"><path d="M2 7h9M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></div>
+    <h2>Telefone ou WhatsApp do trabalho</h2>
+    <p class="ajuda">Opcional. Só se você atende clientes por um número da Priori. Se não, é só seguir.</p>
+    <input type="tel" id="telefone" placeholder="(31) 90000-0000" inputmode="tel" autocomplete="tel">
+    <div class="erro" id="e5"></div>
+    <button class="btn" data-acao="prox">OK ✓</button><span class="dica">aperte <b>Enter ↵</b></span>
+  </div>
+</section>
+
+<section class="tela" data-i="6">
+  <div class="caixa">
+    <div class="num">6 <svg viewBox="0 0 14 14"><path d="M2 7h9M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></div>
+    <h2>Quando é o seu aniversário? 🎂</h2>
+    <p class="ajuda">Só o dia e o mês, para a gente não deixar a data passar em branco.</p>
+    <div class="data">
+      <select id="dia" aria-label="Dia"><option value="">Dia</option></select>
+      <select id="mes" aria-label="Mês"><option value="">Mês</option></select>
+    </div>
+    <div class="erro" id="e6"></div>
+    <button class="btn" data-acao="prox">OK ✓</button>
+  </div>
+</section>
+
+<section class="tela" data-i="7">
+  <div class="caixa">
+    <h2>Confere se está tudo certo?</h2>
+    <p class="ajuda">Toque em “alterar” para corrigir alguma resposta.</p>
+    <div class="resumo" id="resumo"></div>
+    <div class="erro" id="e7"></div>
+    <button class="btn" id="enviar" data-acao="enviar">Enviar ✓</button>
+  </div>
+</section>
+
+<section class="tela" data-i="8">
+  <div class="caixa">
+    <img class="selo" src="mark-oliva.svg" alt="">
+    <h1>Obrigada, <b id="obgNome"></b>!</h1>
+    <p class="intro">Seu cadastro foi recebido. Em breve sua nova assinatura de e-mail fica pronta. 💚</p>
+    <p class="priv">Seus dados ficam guardados só para uso interno da Priori.</p>
+  </div>
+</section>
+
+<nav class="nav"><button id="ant" aria-label="Voltar"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 9l5-5 5 5" stroke="#fff" stroke-width="2" fill="none"/></svg></button><button id="prx" aria-label="Avançar"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 5l5 5 5-5" stroke="#fff" stroke-width="2" fill="none"/></svg></button></nav>
+
+<script>
+const SB_URL = 'https://kwvrbjffhtedkfcqbxno.supabase.co';
+const SB_KEY = 'sb_publishable_skxFbx7CeXXjGNyfCF2ddg_9DXXjtRE';
+const NOMES = ['Adriana','Ayeska','Bianca','Bruna','Bryan','Camila','Carina Maria','Denise','Giovana','Irlaine','Janaína','Karina','Kelly','Lilian','Maria Eduarda','Mariana','Marília','Marisa','Márcia','Mônica','Patrícia','Pietra','Priscila','Raissa','Simone'];
+const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const $ = id => document.getElementById(id);
+const telas = [...document.querySelectorAll('.tela')];
+const ULT_PERG = 6, RESUMO = 7, FIM = 8;
+let atual = 0, nome = '', outro = false, enviando = false;
+
+// nomes
+const L = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+NOMES.forEach((n, i) => addOp(n, L[i] || '', false));
+addOp('Meu nome não está aqui', '+', true);
+function addOp(txt, k, ehOutro) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'op' + (ehOutro ? ' outro' : '');
+  b.innerHTML = '<span class="k">' + k + '</span>' + txt;
+  b.onclick = () => {
+    document.querySelectorAll('.op').forEach(x => x.classList.remove('sel'));
+    b.classList.add('sel'); outro = ehOutro; $('e1').textContent = '';
+    $('outroNome').style.display = ehOutro ? 'block' : 'none';
+    if (ehOutro) { nome = ''; $('outroNome').focus(); }
+    else { nome = txt; setTimeout(() => ir(2), 280); }
+  };
+  $('nomes').appendChild(b);
+}
+for (let d = 1; d <= 31; d++) $('dia').add(new Option(d, d));
+MESES.forEach((m, i) => $('mes').add(new Option(m, i + 1)));
+
+$('telefone').addEventListener('input', e => {
+  let v = e.target.value.replace(/\D/g, '').slice(0, 11);
+  if (v.length > 6) v = '(' + v.slice(0, 2) + ') ' + v.slice(2, v.length - 4) + '-' + v.slice(-4);
+  else if (v.length > 2) v = '(' + v.slice(0, 2) + ') ' + v.slice(2);
+  else if (v.length) v = '(' + v;
+  e.target.value = v;
+});
+
+function valida(i) {
+  const err = (id, m) => { $(id).textContent = m; return false; };
+  if (i === 1) {
+    if (outro) nome = $('outroNome').value.trim();
+    if (!nome) return err('e1', 'Escolha o seu nome para continuar.');
+  }
+  if (i === 2 && !$('sobrenome').value.trim()) return err('e2', 'Conta pra gente o seu sobrenome.');
+  if (i === 3 && !$('setor').value.trim()) return err('e3', 'Diga o seu setor ou cargo.');
+  if (i === 4 && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('email').value.trim())) return err('e4', 'Confira o e-mail: parece que falta alguma coisa.');
+  if (i === 5) { const t = $('telefone').value.replace(/\D/g, ''); if (t && t.length < 10) return err('e5', 'Confira o número com DDD, ou deixe em branco.'); }
+  if (i === 6 && (!$('dia').value || !$('mes').value)) return err('e6', 'Escolha o dia e o mês.');
+  if (i >= 1 && i <= 6) $('e' + i).textContent = '';
+  return true;
+}
+
+function ir(n) {
+  if (n === atual) return;
+  if (n > atual) for (let i = atual; i < n; i++) if (!valida(i)) { if (i !== atual) ir(i); return; }
+  if (n === RESUMO) montaResumo();
+  const de = telas[atual];
+  de.classList.remove('ativa'); de.classList.add('sai');
+  setTimeout(() => de.classList.remove('sai'), 450);
+  atual = n;
+  telas[n].classList.add('ativa');
+  $('prog').style.width = Math.min(100, (Math.min(n, RESUMO) / RESUMO) * 100) + '%';
+  $('ant').disabled = n === 0 || n === FIM;
+  $('prx').disabled = n >= RESUMO;
+  document.querySelector('.nav').style.display = n === FIM ? 'none' : 'flex';
+  const f = telas[n].querySelector('input:not([style*="none"]), select');
+  if (f && matchMedia('(min-width:601px)').matches) setTimeout(() => f.focus(), 460);
+}
+
+function montaResumo() {
+  const linhas = [
+    ['Nome', nome, 1], ['Sobrenome', $('sobrenome').value.trim(), 2], ['Setor ou cargo', $('setor').value.trim(), 3],
+    ['E-mail', $('email').value.trim(), 4], ['Telefone', $('telefone').value.trim() || '—', 5],
+    ['Aniversário', $('dia').value + ' de ' + MESES[$('mes').value - 1].toLowerCase(), 6]];
+  $('resumo').innerHTML = '';
+  linhas.forEach(([k, v, i]) => {
+    const d = document.createElement('div');
+    d.innerHTML = '<span>' + k + '</span><strong></strong>';
+    d.querySelector('strong').textContent = v;
+    const a = document.createElement('a'); a.textContent = 'alterar'; a.onclick = () => ir(i);
+    d.querySelector('strong').appendChild(a);
+    $('resumo').appendChild(d);
+  });
+}
+
+async function enviar() {
+  if (enviando) return; enviando = true;
+  const b = $('enviar'); b.disabled = true; b.textContent = 'Enviando…'; $('e7').textContent = '';
+  const dados = {
+    p_nome: nome, p_sobrenome: $('sobrenome').value.trim(), p_setor: $('setor').value.trim(),
+    p_email: $('email').value.trim().toLowerCase(), p_telefone: $('telefone').value.trim(),
+    p_dia: +$('dia').value, p_mes: +$('mes').value };
+  try {
+    const r = await fetch(SB_URL + '/rest/v1/rpc/priori_cadastro_enviar', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY },
+      body: JSON.stringify(dados) });
+    if (!r.ok) throw new Error(r.status);
+    $('obgNome').textContent = nome.split(' ')[0];
+    ir(FIM);
+  } catch (e) {
+    $('e7').textContent = 'Não conseguimos enviar agora. Confira sua internet e toque em Enviar de novo.';
+    b.disabled = false; b.textContent = 'Enviar ✓'; enviando = false;
+  }
+}
+
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-acao]'); if (!a) return;
+  if (a.dataset.acao === 'prox') ir(atual + 1);
+  if (a.dataset.acao === 'enviar') enviar();
+});
+$('ant').onclick = () => atual > 0 && ir(atual - 1);
+$('prx').onclick = () => atual < RESUMO && ir(atual + 1);
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.shiftKey) return;
+  if (e.target.tagName === 'BUTTON' || e.target.tagName === 'A') return;
+  e.preventDefault();
+  if (atual === RESUMO) enviar(); else if (atual < RESUMO) ir(atual + 1);
+});
+['dia', 'mes'].forEach(id => $(id).addEventListener('change', () => { if ($('dia').value && $('mes').value) setTimeout(() => ir(RESUMO), 250); }));
+$('ant').disabled = true;
+</script>
+</body>
+</html>
