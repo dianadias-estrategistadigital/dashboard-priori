@@ -104,11 +104,11 @@ select:focus{border-color:var(--oliva)}
   </div>
 </section>
 
-<section class="tela" data-i="3" hidden>
+<section class="tela" data-i="3">
   <div class="caixa">
     <div class="num">3 <svg viewBox="0 0 14 14"><path d="M2 7h9M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></div>
     <h2>Em qual setor você trabalha?</h2>
-    <p class="ajuda">Escolha o seu setor. Se não estiver na lista, toque em “Outro setor”.</p>
+    <p class="ajuda">Escolha o seu setor. Se não for de nenhum deles, é só seguir.</p>
     <div class="nomes" id="setores"></div>
     <input type="text" id="outroSetor" placeholder="Digite o seu setor" style="display:none;margin-top:14px">
     <div class="erro" id="e3"></div>
@@ -118,7 +118,7 @@ select:focus{border-color:var(--oliva)}
 
 <section class="tela" data-i="4">
   <div class="caixa">
-    <div class="num">3 <svg viewBox="0 0 14 14"><path d="M2 7h9M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></div>
+    <div class="num">4 <svg viewBox="0 0 14 14"><path d="M2 7h9M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></div>
     <h2>E qual é o seu cargo?</h2>
     <p class="ajuda">É o que vai aparecer embaixo do seu nome na assinatura.</p>
     <input type="text" id="cargo" placeholder="Ex.: Analista Fiscal">
@@ -129,7 +129,7 @@ select:focus{border-color:var(--oliva)}
 
 <section class="tela" data-i="5">
   <div class="caixa">
-    <div class="num">4 <svg viewBox="0 0 14 14"><path d="M2 7h9M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></div>
+    <div class="num">5 <svg viewBox="0 0 14 14"><path d="M2 7h9M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></div>
     <h2>Qual e-mail você usa no trabalho?</h2>
     <p class="ajuda">O e-mail do seu setor, que vai junto com a assinatura.</p>
     <input type="email" id="email" placeholder="nome@contabilidadepriori.com.br" autocomplete="email" inputmode="email">
@@ -140,7 +140,7 @@ select:focus{border-color:var(--oliva)}
 
 <section class="tela" data-i="6">
   <div class="caixa">
-    <div class="num">5 <svg viewBox="0 0 14 14"><path d="M2 7h9M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></div>
+    <div class="num">6 <svg viewBox="0 0 14 14"><path d="M2 7h9M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></div>
     <h2>Telefone ou WhatsApp do trabalho</h2>
     <p class="ajuda">Opcional. Só se você atende clientes por um número da Priori. Se não, é só seguir.</p>
     <input type="tel" id="telefone" placeholder="(31) 90000-0000" inputmode="tel" autocomplete="tel">
@@ -151,7 +151,7 @@ select:focus{border-color:var(--oliva)}
 
 <section class="tela" data-i="7">
   <div class="caixa">
-    <div class="num">6 <svg viewBox="0 0 14 14"><path d="M2 7h9M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></div>
+    <div class="num">7 <svg viewBox="0 0 14 14"><path d="M2 7h9M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></div>
     <h2>Quando é o seu aniversário? 🎂</h2>
     <p class="ajuda">Só o dia e o mês, para a gente não deixar a data passar em branco.</p>
     <div class="data">
@@ -192,7 +192,7 @@ const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Ag
 const $ = id => document.getElementById(id);
 const telas = [...document.querySelectorAll('.tela')];
 const ULT_PERG = 7, RESUMO = 8, FIM = 9;
-const SETORES = ['Contábil','Fiscal','Departamento Pessoal','Societário e Legalização','Financeiro','Comercial','Administrativo','Diretoria'];
+const SETORES = ['Fiscal','Pessoal','Contábil'];
 let setor = '', outroS = false;
 let atual = 0, nome = '', outro = false, enviando = false;
 
@@ -214,13 +214,14 @@ function addOp(txt, k, ehOutro) {
   $('nomes').appendChild(b);
 }
 SETORES.forEach((n, i) => addSetor(n, L[i], false));
-addSetor('Outro setor', '+', true);
 function addSetor(txt, k, ehOutro) {
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'op' + (ehOutro ? ' outro' : '');
   b.innerHTML = '<span class="k">' + k + '</span>' + txt;
   b.onclick = () => {
+    const ja = b.classList.contains('sel');
     document.querySelectorAll('#setores .op').forEach(x => x.classList.remove('sel'));
+    if (ja) { setor = ''; return; }
     b.classList.add('sel'); outroS = ehOutro; $('e3').textContent = '';
     $('outroSetor').style.display = ehOutro ? 'block' : 'none';
     if (ehOutro) { setor = ''; $('outroSetor').focus(); }
@@ -256,7 +257,6 @@ function valida(i) {
 }
 
 function ir(n) {
-  if (n === 3) n = n > atual ? 4 : 2;
   if (n === atual) return;
   if (n > atual) for (let i = atual; i < n; i++) if (!valida(i)) { if (i !== atual) ir(i); return; }
   if (n === RESUMO) montaResumo();
@@ -275,7 +275,7 @@ function ir(n) {
 
 function montaResumo() {
   const linhas = [
-    ['Nome', nome, 1], ['Sobrenome', $('sobrenome').value.trim(), 2], ['Cargo', $('cargo').value.trim(), 4],
+    ['Nome', nome, 1], ['Sobrenome', $('sobrenome').value.trim(), 2], ['Setor', setor || '—', 3], ['Cargo', $('cargo').value.trim(), 4],
     ['E-mail', $('email').value.trim(), 5], ['Telefone', $('telefone').value.trim() || '—', 6],
     ['Aniversário', $('dia').value + ' de ' + MESES[$('mes').value - 1].toLowerCase(), 7]];
   $('resumo').innerHTML = '';
@@ -293,7 +293,7 @@ async function enviar() {
   if (enviando) return; enviando = true;
   const b = $('enviar'); b.disabled = true; b.textContent = 'Enviando…'; $('e8').textContent = '';
   const dados = {
-    p_nome: nome, p_sobrenome: $('sobrenome').value.trim(), p_setor: '', p_cargo: $('cargo').value.trim(),
+    p_nome: nome, p_sobrenome: $('sobrenome').value.trim(), p_setor: setor, p_cargo: $('cargo').value.trim(),
     p_email: $('email').value.trim().toLowerCase(), p_telefone: $('telefone').value.trim(),
     p_dia: +$('dia').value, p_mes: +$('mes').value };
   try {
