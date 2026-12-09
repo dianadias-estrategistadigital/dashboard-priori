@@ -107,20 +107,21 @@ select:focus{border-color:var(--oliva)}
 <section class="tela" data-i="3">
   <div class="caixa">
     <div class="num">3 <svg viewBox="0 0 14 14"><path d="M2 7h9M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></div>
-    <h2>Qual é o seu setor ou cargo?</h2>
-    <p class="ajuda">É o que vai aparecer embaixo do seu nome na assinatura.</p>
-    <input type="text" id="setor" placeholder="Ex.: Departamento Pessoal">
+    <h2>Em qual setor você trabalha?</h2>
+    <p class="ajuda">Escolha o seu setor. Se não estiver na lista, toque em “Outro setor”.</p>
+    <div class="nomes" id="setores"></div>
+    <input type="text" id="outroSetor" placeholder="Digite o seu setor" style="display:none;margin-top:14px">
     <div class="erro" id="e3"></div>
-    <button class="btn" data-acao="prox">OK ✓</button><span class="dica">aperte <b>Enter ↵</b></span>
+    <button class="btn" data-acao="prox">OK ✓</button>
   </div>
 </section>
 
 <section class="tela" data-i="4">
   <div class="caixa">
     <div class="num">4 <svg viewBox="0 0 14 14"><path d="M2 7h9M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></div>
-    <h2>Qual e-mail você usa no trabalho?</h2>
-    <p class="ajuda">O e-mail do seu setor, que vai junto com a assinatura.</p>
-    <input type="email" id="email" placeholder="nome@contabilidadepriori.com.br" autocomplete="email" inputmode="email">
+    <h2>E qual é o seu cargo?</h2>
+    <p class="ajuda">É o que vai aparecer embaixo do seu nome na assinatura.</p>
+    <input type="text" id="cargo" placeholder="Ex.: Analista Fiscal">
     <div class="erro" id="e4"></div>
     <button class="btn" data-acao="prox">OK ✓</button><span class="dica">aperte <b>Enter ↵</b></span>
   </div>
@@ -129,9 +130,9 @@ select:focus{border-color:var(--oliva)}
 <section class="tela" data-i="5">
   <div class="caixa">
     <div class="num">5 <svg viewBox="0 0 14 14"><path d="M2 7h9M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></div>
-    <h2>Telefone ou WhatsApp do trabalho</h2>
-    <p class="ajuda">Opcional. Só se você atende clientes por um número da Priori. Se não, é só seguir.</p>
-    <input type="tel" id="telefone" placeholder="(31) 90000-0000" inputmode="tel" autocomplete="tel">
+    <h2>Qual e-mail você usa no trabalho?</h2>
+    <p class="ajuda">O e-mail do seu setor, que vai junto com a assinatura.</p>
+    <input type="email" id="email" placeholder="nome@contabilidadepriori.com.br" autocomplete="email" inputmode="email">
     <div class="erro" id="e5"></div>
     <button class="btn" data-acao="prox">OK ✓</button><span class="dica">aperte <b>Enter ↵</b></span>
   </div>
@@ -140,28 +141,39 @@ select:focus{border-color:var(--oliva)}
 <section class="tela" data-i="6">
   <div class="caixa">
     <div class="num">6 <svg viewBox="0 0 14 14"><path d="M2 7h9M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></div>
+    <h2>Telefone ou WhatsApp do trabalho</h2>
+    <p class="ajuda">Opcional. Só se você atende clientes por um número da Priori. Se não, é só seguir.</p>
+    <input type="tel" id="telefone" placeholder="(31) 90000-0000" inputmode="tel" autocomplete="tel">
+    <div class="erro" id="e6"></div>
+    <button class="btn" data-acao="prox">OK ✓</button><span class="dica">aperte <b>Enter ↵</b></span>
+  </div>
+</section>
+
+<section class="tela" data-i="7">
+  <div class="caixa">
+    <div class="num">7 <svg viewBox="0 0 14 14"><path d="M2 7h9M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></div>
     <h2>Quando é o seu aniversário? 🎂</h2>
     <p class="ajuda">Só o dia e o mês, para a gente não deixar a data passar em branco.</p>
     <div class="data">
       <select id="dia" aria-label="Dia"><option value="">Dia</option></select>
       <select id="mes" aria-label="Mês"><option value="">Mês</option></select>
     </div>
-    <div class="erro" id="e6"></div>
+    <div class="erro" id="e7"></div>
     <button class="btn" data-acao="prox">OK ✓</button>
   </div>
 </section>
 
-<section class="tela" data-i="7">
+<section class="tela" data-i="8">
   <div class="caixa">
     <h2>Confere se está tudo certo?</h2>
     <p class="ajuda">Toque em “alterar” para corrigir alguma resposta.</p>
     <div class="resumo" id="resumo"></div>
-    <div class="erro" id="e7"></div>
+    <div class="erro" id="e8"></div>
     <button class="btn" id="enviar" data-acao="enviar">Enviar ✓</button>
   </div>
 </section>
 
-<section class="tela" data-i="8">
+<section class="tela" data-i="9">
   <div class="caixa">
     <img class="selo" src="mark-oliva.svg" alt="">
     <h1>Prontinho, <b id="obgNome"></b>!</h1>
@@ -179,7 +191,9 @@ const NOMES = ['Adriana','Ayeska','Bianca','Bruna','Bryan','Camila','Carina Mari
 const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const $ = id => document.getElementById(id);
 const telas = [...document.querySelectorAll('.tela')];
-const ULT_PERG = 6, RESUMO = 7, FIM = 8;
+const ULT_PERG = 7, RESUMO = 8, FIM = 9;
+const SETORES = ['Contábil','Fiscal','Departamento Pessoal','Societário e Legalização','Financeiro','Comercial','Administrativo','Diretoria'];
+let setor = '', outroS = false;
 let atual = 0, nome = '', outro = false, enviando = false;
 
 // nomes
@@ -191,13 +205,28 @@ function addOp(txt, k, ehOutro) {
   b.type = 'button'; b.className = 'op' + (ehOutro ? ' outro' : '');
   b.innerHTML = '<span class="k">' + k + '</span>' + txt;
   b.onclick = () => {
-    document.querySelectorAll('.op').forEach(x => x.classList.remove('sel'));
+    document.querySelectorAll('#nomes .op').forEach(x => x.classList.remove('sel'));
     b.classList.add('sel'); outro = ehOutro; $('e1').textContent = '';
     $('outroNome').style.display = ehOutro ? 'block' : 'none';
     if (ehOutro) { nome = ''; $('outroNome').focus(); }
     else { nome = txt; setTimeout(() => ir(2), 280); }
   };
   $('nomes').appendChild(b);
+}
+SETORES.forEach((n, i) => addSetor(n, L[i], false));
+addSetor('Outro setor', '+', true);
+function addSetor(txt, k, ehOutro) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'op' + (ehOutro ? ' outro' : '');
+  b.innerHTML = '<span class="k">' + k + '</span>' + txt;
+  b.onclick = () => {
+    document.querySelectorAll('#setores .op').forEach(x => x.classList.remove('sel'));
+    b.classList.add('sel'); outroS = ehOutro; $('e3').textContent = '';
+    $('outroSetor').style.display = ehOutro ? 'block' : 'none';
+    if (ehOutro) { setor = ''; $('outroSetor').focus(); }
+    else { setor = txt; setTimeout(() => ir(4), 280); }
+  };
+  $('setores').appendChild(b);
 }
 for (let d = 1; d <= 31; d++) $('dia').add(new Option(d, d));
 MESES.forEach((m, i) => $('mes').add(new Option(m, i + 1)));
@@ -217,11 +246,12 @@ function valida(i) {
     if (!nome) return err('e1', 'Escolha o seu nome para continuar.');
   }
   if (i === 2 && !$('sobrenome').value.trim()) return err('e2', 'Conta pra gente o seu sobrenome.');
-  if (i === 3 && !$('setor').value.trim()) return err('e3', 'Diga o seu setor ou cargo.');
-  if (i === 4 && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('email').value.trim())) return err('e4', 'Confira o e-mail: parece que falta alguma coisa.');
-  if (i === 5) { const t = $('telefone').value.replace(/\D/g, ''); if (t && t.length < 10) return err('e5', 'Confira o número com DDD, ou deixe em branco.'); }
-  if (i === 6 && (!$('dia').value || !$('mes').value)) return err('e6', 'Escolha o dia e o mês.');
-  if (i >= 1 && i <= 6) $('e' + i).textContent = '';
+  if (i === 3) { if (outroS) setor = $('outroSetor').value.trim(); if (!setor) return err('e3', 'Escolha o seu setor.'); }
+  if (i === 4 && !$('cargo').value.trim()) return err('e4', 'Diga o seu cargo.');
+  if (i === 5 && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('email').value.trim())) return err('e5', 'Confira o e-mail: parece que falta alguma coisa.');
+  if (i === 6) { const t = $('telefone').value.replace(/\D/g, ''); if (t && t.length < 10) return err('e6', 'Confira o número com DDD, ou deixe em branco.'); }
+  if (i === 7 && (!$('dia').value || !$('mes').value)) return err('e7', 'Escolha o dia e o mês.');
+  if (i >= 1 && i <= 7) $('e' + i).textContent = '';
   return true;
 }
 
@@ -244,9 +274,9 @@ function ir(n) {
 
 function montaResumo() {
   const linhas = [
-    ['Nome', nome, 1], ['Sobrenome', $('sobrenome').value.trim(), 2], ['Setor ou cargo', $('setor').value.trim(), 3],
-    ['E-mail', $('email').value.trim(), 4], ['Telefone', $('telefone').value.trim() || '—', 5],
-    ['Aniversário', $('dia').value + ' de ' + MESES[$('mes').value - 1].toLowerCase(), 6]];
+    ['Nome', nome, 1], ['Sobrenome', $('sobrenome').value.trim(), 2], ['Setor', setor, 3], ['Cargo', $('cargo').value.trim(), 4],
+    ['E-mail', $('email').value.trim(), 5], ['Telefone', $('telefone').value.trim() || '—', 6],
+    ['Aniversário', $('dia').value + ' de ' + MESES[$('mes').value - 1].toLowerCase(), 7]];
   $('resumo').innerHTML = '';
   linhas.forEach(([k, v, i]) => {
     const d = document.createElement('div');
@@ -260,9 +290,9 @@ function montaResumo() {
 
 async function enviar() {
   if (enviando) return; enviando = true;
-  const b = $('enviar'); b.disabled = true; b.textContent = 'Enviando…'; $('e7').textContent = '';
+  const b = $('enviar'); b.disabled = true; b.textContent = 'Enviando…'; $('e8').textContent = '';
   const dados = {
-    p_nome: nome, p_sobrenome: $('sobrenome').value.trim(), p_setor: $('setor').value.trim(),
+    p_nome: nome, p_sobrenome: $('sobrenome').value.trim(), p_setor: setor, p_cargo: $('cargo').value.trim(),
     p_email: $('email').value.trim().toLowerCase(), p_telefone: $('telefone').value.trim(),
     p_dia: +$('dia').value, p_mes: +$('mes').value };
   try {
@@ -273,7 +303,7 @@ async function enviar() {
     $('obgNome').textContent = nome.split(' ')[0];
     ir(FIM);
   } catch (e) {
-    $('e7').textContent = 'Não conseguimos enviar agora. Confira sua internet e toque em Enviar de novo.';
+    $('e8').textContent = 'Não conseguimos enviar agora. Confira sua internet e toque em Enviar de novo.';
     b.disabled = false; b.textContent = 'Enviar ✓'; enviando = false;
   }
 }
